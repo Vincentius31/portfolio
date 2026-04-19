@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-cream-50 text-ink-800 transition-colors duration-300;
+  }
+
+  ::selection {
+    @apply bg-gold-400/20 text-ink-900;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-cream-100; }
+  ::-webkit-scrollbar-thumb { @apply bg-ink-400/50 rounded-full; }
+}
+
+@layer utilities {
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+  .opacity-0-init    { opacity: 0; }
+}
+
+@layer components {
+  /* ── section-label ─────────────────────────────────── */
+  .section-label {
+    @apply font-mono text-xs tracking-[0.2em] uppercase text-gold-500 mb-3;
+  }
+
+  /* ── section-title ─────────────────────────────────── */
+  .section-title {
+    @apply font-serif text-3xl md:text-4xl leading-tight;
+    color: theme('colors.ink.900');
+  }
+  .dark .section-title {
+    color: theme('colors.cream.50');
+  }
+
+  /* ── divider ───────────────────────────────────────── */
+  .divider {
+    @apply w-12 h-px my-6;
+    background-color: theme('colors.gold.400');
+  }
+
+  /* ── btn-primary ───────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 text-sm font-medium tracking-wide transition-colors duration-200;
+    background-color: theme('colors.ink.900');
+    color: theme('colors.cream.50');
+  }
+  .btn-primary:hover {
+    background-color: theme('colors.ink.700');
+  }
+  .dark .btn-primary {
+    background-color: theme('colors.cream.50');
+    color: theme('colors.ink.900');
+  }
+  .dark .btn-primary:hover {
+    background-color: theme('colors.cream.200');
+  }
+
+  /* ── btn-outline ───────────────────────────────────── */
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-6 py-3 text-sm font-medium tracking-wide transition-colors duration-200;
+    border: 1px solid theme('colors.ink.900');
+    color: theme('colors.ink.900');
+  }
+  .btn-outline:hover {
+    background-color: theme('colors.ink.900');
+    color: theme('colors.cream.50');
+  }
+  .dark .btn-outline {
+    border-color: theme('colors.cream.200');
+    color: theme('colors.cream.100');
+  }
+  .dark .btn-outline:hover {
+    background-color: theme('colors.cream.50');
+    color: theme('colors.ink.900');
+  }
+
+  /* ── card ──────────────────────────────────────────── */
+  .card {
+    @apply p-6 md:p-8;
+    background-color: white;
+    border: 1px solid theme('colors.cream.200');
+  }
+  .dark .card {
+    background-color: theme('colors.ink.800');
+    border-color: theme('colors.ink.700');
+  }
+
+  /* ── tag ───────────────────────────────────────────── */
+  .tag {
+    @apply inline-block px-3 py-1 text-xs font-mono bg-cream-100 text-ink-600 border border-cream-200;
+  }
+  .dark .tag {
+    @apply bg-ink-700 text-ink-300 border-ink-600;
+  }
+}
+
